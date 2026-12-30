@@ -1,6 +1,6 @@
 # De planilhas a pipeline: onde o tempo se perde e como provar que melhorou
 
-> Estudo de caso com cenário e dados fictícios, sobre um tipo de projeto que já conduzi. Sem nomes, números ou documentos de nenhuma empresa. Código escrito com apoio de IA.
+> Estudo de caso com cenário e dados fictícios, sobre um tipo de projeto que já conduzi. O único número real é o da seção "Resultado na vida real", sem identificar a empresa. Código escrito com apoio de IA.
 
 ## Em um minuto
 
@@ -10,11 +10,17 @@ Uma operação controla o fechamento em várias planilhas. Todo mundo está ocup
 - Dobrar a velocidade da execução economizaria cerca de **2 horas** por pedido. Cortar pela metade a espera da conferência economizaria cerca de **9**.
 - Pedido que volta para correção leva **23,5 horas a mais**, e isso acontece em 30% deles.
 
-O problema não é o ritmo das pessoas. É a passagem de uma para a outra.
+Neste cenário, o ganho maior não está no ritmo das pessoas. Está na passagem de uma para a outra.
 
 ![Espera por etapa](imagens/espera.svg)
 
+## Resultado na vida real
+
+Em uma operação em que implantei esse tipo de mudança, o fechamento de uma área passou de **cerca de 3 dias para 1 dia útil**, depois de configurar o pipeline de operações no HubSpot. Os números do restante desta página são fictícios e não vêm desse projeto.
+
 ## O que mudar
+
+O registro mostra **onde** o tempo para, não **por quê**. As causas abaixo fazem parte do cenário. Em um projeto real, cada uma é confirmada com quem executa antes de mudar qualquer coisa.
 
 ```mermaid
 flowchart LR
@@ -23,14 +29,14 @@ flowchart LR
   E5 -. divergência .-> E4
 ```
 
-| Causa encontrada | Mudança | Onde fica |
+| Causa a confirmar | Mudança | Onde fica |
 |---|---|---|
 | Conferência em lote, no fim do dia | Conferir por ordem de chegada, com limite de itens parados | Alerta do pipeline quando a fila passa do limite |
 | Entrada incompleta, que volta depois | Campos mínimos para sair da entrada | Regra de etapa |
 | Ninguém sabe de quem é a vez | Um responsável por etapa, trocado na mudança | Automação nativa |
 | Mesmo dado digitado em cada planilha | Um registro só, do início ao fim | Pipeline único |
 
-Repare no que **não** está na lista: nenhuma tela nova e nenhum relatório novo.
+Repare no que **não** está na lista: nenhum formulário a mais para o time preencher.
 
 ## Como provar que melhorou
 
@@ -73,4 +79,5 @@ Node.js 20 ou mais novo, sem dependências.
 ## Limites
 
 - Horas corridas, não úteis. Em uso real, desconto noites e fins de semana.
-- O antes e depois é ilustrativo. O repositório demonstra o método, não um resultado obtido.
+- O antes e depois dos gráficos é ilustrativo.
+- O gráfico de controle mostra que o processo mudou. Atribuir a mudança ao projeto exige conferir se nada mais mudou no período, como volume ou equipe.
