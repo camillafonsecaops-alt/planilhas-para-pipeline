@@ -1,0 +1,8 @@
+{
+  "name": "planilhas-para-pipeline",
+  "version": "2.0.0",
+  "private": true,
+  "description": "De planilhas a pipeline: onde o tempo se perde e como provar que melhorou",
+  "engines": { "node": ">=20" },
+  "scripts": { "relatorio": "node relatorio.js", "test": "node --test processo.test.js" }
+}
